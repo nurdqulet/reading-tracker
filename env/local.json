@@ -1,7 +1,7 @@
 {
   "ENV": "local",
   "CATALOG_HOST": "openlibrary.org",
-  "SHELF_HOST": "example.mockapi.io",
+  "SHELF_HOST": "6b1a74f59db001fe3a89831b.mockapi.io",
   "SHELF_PATH": "/api/v1/shelf",
   "AUTH_HOST": "dummyjson.com"
 }

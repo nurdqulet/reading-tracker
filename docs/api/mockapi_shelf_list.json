@@ -1,0 +1,36 @@
+[
+    {
+        "createdAt": "2026-12-09T23:29:35.272Z",
+        "name": "Abel Howe",
+        "avatar": "https://avatars.githubusercontent.com/u/65569408",
+        "id": "1",
+        "bookId": "OL893414W",
+        "title": "Dune",
+        "author": "Frank Herbert",
+        "coverId": 11481354,
+        "status": "reading",
+        "pagesRead": 300,
+        "totalPages": 604,
+        "rating": null,
+        "review": null,
+        "startedAt": "2026-11-20T00:00:00.000",
+        "finishedAt": null
+    },
+    {
+        "createdAt": "2026-12-10T06:06:18.694Z",
+        "name": "Felipe Lehner I",
+        "avatar": "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/48.jpg",
+        "id": "2",
+        "bookId": "OL1168083W",
+        "title": "Nineteen Eighty-Four",
+        "author": "George Orwell",
+        "coverId": 12054470,
+        "status": "read",
+        "pagesRead": 328,
+        "totalPages": 328,
+        "rating": 5,
+        "review": "Still too real.",
+        "startedAt": "2026-10-01T00:00:00.000",
+        "finishedAt": "2026-10-15T00:00:00.000"
+    }
+]

@@ -24,7 +24,7 @@ pull requests, so each PR description says what was checked before merging.
 |---|---|---|
 | Catalogue (read-only) | Open Library public API | `https://openlibrary.org` (`/search.json`, `/works/{id}.json`) |
 | Covers | Open Library covers | `https://covers.openlibrary.org/b/id/{id}-M.jpg` |
-| Collection (CRUD) | MockAPI.io, resource `shelf` | `https://<project>.mockapi.io/api/v1/shelf` — set in `env/prod.json` as `SHELF_HOST` |
+| Collection (CRUD) | MockAPI.io, resource `shelf` | `https://6b1a74f59db001fe3a89831b.mockapi.io/api/v1/shelf` — `SHELF_HOST` in `env/*.json` |
 | Sign-in | dummyjson.com | `https://dummyjson.com/auth/login` (real JWT) |
 
 ## Workflow
