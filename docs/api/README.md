@@ -8,5 +8,12 @@
 - `mockapi_shelf_list.json` — `GET https://6b1a74f59db001fe3a89831b.mockapi.io/api/v1/shelf`.
   Checked with curl: POST → 201, PUT → 200, DELETE → 200, GET /shelf/999 → 404.
   MockAPI adds its own `createdAt`, `name`, `avatar` fields; `ShelfEntry.fromJson` ignores them.
-- MockAPI `shelf` — the Postman screenshots `postman_shelf_*.png` go here
+- Postman screenshots of both APIs are in `docs/postman/`:
+  1. Open Library search `GET /search.json?q=dune&fields=…&limit=3` → 200
+  2. Open Library work `GET /works/OL893414W.json` → 200 (nested `authors[].author.key`, `created.value`)
+  3. MockAPI `GET /shelf` → 200
+  4. MockAPI `POST /shelf` → **201 Created**, the server adds `id`, `createdAt`
+  5. MockAPI `PUT /shelf/3` → 200
+  6. MockAPI `DELETE /shelf/3` → 200 (returns the deleted item)
+  7. MockAPI `GET /shelf/3` after the delete → **404** `"Not found"`
   (GET list, POST → 201, PUT → 200, DELETE → 200, GET unknown id → 404).
