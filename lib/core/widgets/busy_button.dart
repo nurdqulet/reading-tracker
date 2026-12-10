@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 
 /// Disabled while the request is in flight: a double tap sends one request.
-class SaveButton extends StatelessWidget {
-  const SaveButton({super.key, required this.saving, required this.onSave});
+class BusyButton extends StatelessWidget {
+  const BusyButton({
+    super.key,
+    required this.saving,
+    required this.onSave,
+    this.label = 'Save',
+  });
 
   final bool saving;
   final VoidCallback onSave;
+  final String label;
 
   @override
   Widget build(BuildContext context) => FilledButton(
@@ -15,6 +21,6 @@ class SaveButton extends StatelessWidget {
             dimension: 18,
             child: CircularProgressIndicator(strokeWidth: 2),
           )
-        : const Text('Save'),
+        : Text(label),
   );
 }
