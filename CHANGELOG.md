@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fix: Back on the sign-in screen no longer opens the catalogue without
+  signing in (`initialRoute: '/login'` also pushed `/`; now
+  `onGenerateInitialRoutes` starts with exactly one route).
+
 ## 1.0.1+2 — 2026-12-10
 
 - The release is built from `env/prod.json` with the real MockAPI host;
