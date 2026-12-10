@@ -18,7 +18,7 @@ abstract final class Env {
   /// Our CRUD collection on MockAPI.io.
   static const shelfHost = String.fromEnvironment(
     'SHELF_HOST',
-    defaultValue: 'example.mockapi.io',
+    defaultValue: '6b1a74f59db001fe3a89831b.mockapi.io',
   );
   static const shelfPath = String.fromEnvironment(
     'SHELF_PATH',
