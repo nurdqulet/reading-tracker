@@ -3,8 +3,14 @@
 Find books on Open Library, put them on your own shelf, track pages, rating
 and a review — online, offline and after a restart.
 
-| ![list](docs/list.png) | ![offline](docs/offline.png) |
-|---|---|
+| Catalogue | Offline (cache + banner) | My shelf | About (release) |
+|---|---|---|---|
+| <img src="docs/list.png" width="200"> | <img src="docs/offline.png" width="200"> | <img src="docs/shelf.png" width="200"> | <img src="docs/screenshot_about_release.png" width="200"> |
+
+Screenshots: the signed release APK (`1.0.1`, `env/prod.json`) on a Pixel 7
+emulator. Postman screenshots of both APIs (200 / 201 / 200 / 200 / 404) are
+in [`docs/postman/`](docs/postman/), the releases page in
+[`docs/screenshot_release_page.jpg`](docs/screenshot_release_page.jpg).
 
 ## Run it
 
@@ -90,4 +96,4 @@ $ bash tool/check_layers.sh
 - [x] Our splash, Android 12 included — `values-v31/styles.xml`
 - [x] Our app name "Reading Tracker" — manifest `android:label`, `CFBundleDisplayName`
 - [x] Built with `--obfuscate --split-debug-info`, symbols archived per version — `releases/1.0.0+1/`, `releases/1.0.1+2/` (outside git)
-- [ ] Installed from the APK file on a real phone over mobile data — `docs/screenshot_about_release.png`
+- [ ] Installed from the APK file on a real phone over mobile data — so far on the emulator: `docs/screenshot_about_release.png` shows `1.0.1 · release · prod`
