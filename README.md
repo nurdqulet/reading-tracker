@@ -79,7 +79,7 @@ $ bash tool/check_layers.sh
 
 - [x] applicationId is ours: `kz.nurdaulet.reading_tracker` — `android/app/build.gradle.kts`
 - [x] versionCode / versionName come from `flutter.*`; pubspec bumped to `1.0.1+2` — `pubspec.yaml`
-- [ ] Release signed with our own upload key — `docs/printcert.txt`
+- [x] Release signed with our own upload key — `docs/printcert.txt` (CN=Nurdaulet Zhaksylyk, O=KBTU)
 - [x] `*.jks`, `*.keystore`, `android/key.properties` gitignored, never in history — `git log --all --diff-filter=A --name-only | grep -e jks -e key.properties` → empty
 - [ ] Keystore backed up outside this laptop — NOTES (where, not the password)
 - [x] INTERNET in the main manifest — `android/app/src/main/AndroidManifest.xml`
@@ -89,5 +89,5 @@ $ bash tool/check_layers.sh
 - [x] Our icon (adaptive) — `assets/icon/`, `mipmap-anydpi-v26`
 - [x] Our splash, Android 12 included — `values-v31/styles.xml`
 - [x] Our app name "Reading Tracker" — manifest `android:label`, `CFBundleDisplayName`
-- [ ] Built with `--obfuscate --split-debug-info`, symbols archived per version — `releases/1.0.1+2/`
+- [x] Built with `--obfuscate --split-debug-info`, symbols archived per version — `releases/1.0.0+1/`, `releases/1.0.1+2/` (outside git)
 - [ ] Installed from the APK file on a real phone over mobile data — `docs/screenshot_about_release.png`

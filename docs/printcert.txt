@@ -1,0 +1,8 @@
+Signer #1 certificate DN: CN=Nurdaulet Zhaksylyk, OU=Student, O=KBTU, L=Almaty, ST=Almaty, C=KZ
+Signer #1 certificate SHA-256 digest: 851c4e49d3d39c047344e4a4ea9f61a8a143d2b8b729a679159de44b19756147
+
+# apksigner verify --print-certs releases/1.0.1+2/reading-tracker-1.0.1-arm64.apk
+# (keytool -printcert -jarfile says "Not a signed jar file": minSdk 24+ means
+#  only the v2/v3 APK signature, which apksigner reads.)
+# aapt dump badging: versionCode='2002' versionName='1.0.1'
+#   (--split-per-abi adds 2000 for arm64 to pubspec's +2)
