@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/widgets/open_link.dart';
+import '../shelf/widgets/add_to_shelf_button.dart';
 import 'book.dart';
 import 'book_detail_model.dart';
 import 'book_repository.dart';
@@ -40,6 +41,8 @@ class BookDetailScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             BookHeader(book: book),
+            const SizedBox(height: 12),
+            AddToShelfButton(book: book),
             const SizedBox(height: 16),
             Consumer<BookDetailModel>(
               builder: (_, m, _) => BookDetailBody(model: m),

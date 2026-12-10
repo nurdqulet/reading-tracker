@@ -12,7 +12,7 @@ import 'shelf_model.dart';
 import 'widgets/date_field.dart';
 import 'widgets/discard_dialog.dart';
 import 'widgets/entry_text_fields.dart';
-import 'widgets/save_button.dart';
+import '../../core/widgets/busy_button.dart';
 import 'widgets/status_rating_row.dart';
 
 /// Create and edit, one screen: [initial] without an id is a new entry.
@@ -142,7 +142,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
                 onTapOutside: (_) => FocusScope.of(context).unfocus(),
               ),
               const SizedBox(height: 24),
-              SaveButton(saving: _saving, onSave: () => unawaited(_save())),
+              BusyButton(saving: _saving, onSave: () => unawaited(_save())),
             ],
           ),
         ),
