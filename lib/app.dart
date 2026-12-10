@@ -44,6 +44,10 @@ class App extends StatelessWidget {
         brightness: Brightness.dark,
       ),
       initialRoute: signedIn ? Routes.home : Routes.login,
+      // initialRoute '/login' alone would also push '/' (HomeScreen) under
+      // it, and Back on the sign-in screen would skip the sign-in. Start
+      // with exactly one route.
+      onGenerateInitialRoutes: (name) => [_route(RouteSettings(name: name))!],
       onGenerateRoute: _route,
     );
   }
