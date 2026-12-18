@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1+4 — 2026-12-18
 
 - Fix: "Add to my shelf" and tapping a shelf entry opened nothing. The form
   route was a `MaterialPageRoute<dynamic>`, and `pushNamed<ShelfEntry>`
