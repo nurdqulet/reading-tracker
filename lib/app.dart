@@ -22,15 +22,21 @@ class App extends StatelessWidget {
   /// Read from prefs before runApp: false on the first launch only.
   final bool onboarded;
 
-  static Route<dynamic>? _route(RouteSettings s) {
+  /// Every named route. Public for the route test.
+  static Route<dynamic>? route(RouteSettings s) {
+    // The form pops the saved entry: pushNamed<ShelfEntry> casts the route
+    // to Route<ShelfEntry?>, so this one must be typed, not <dynamic>.
+    if ((s.name, s.arguments) case (Routes.entryForm, final ShelfEntry e)) {
+      return MaterialPageRoute<ShelfEntry>(
+        builder: (_) => EntryFormScreen(initial: e),
+        settings: s,
+      );
+    }
     final Widget screen = switch ((s.name, s.arguments)) {
       (Routes.welcome, _) => const WelcomeScreen(),
       (Routes.login, _) => const LoginScreen(),
       (Routes.home, _) => const HomeScreen(),
       (Routes.book, final Book book) => BookDetailScreen(book: book),
-      (Routes.entryForm, final ShelfEntry entry) => EntryFormScreen(
-        initial: entry,
-      ),
       (Routes.about, _) => const AboutScreen(),
       _ => const HomeScreen(),
     };
@@ -56,8 +62,8 @@ class App extends StatelessWidget {
       // initialRoute '/login' alone would also push '/' (HomeScreen) under
       // it, and Back on the sign-in screen would skip the sign-in. Start
       // with exactly one route.
-      onGenerateInitialRoutes: (name) => [_route(RouteSettings(name: name))!],
-      onGenerateRoute: _route,
+      onGenerateInitialRoutes: (name) => [route(RouteSettings(name: name))!],
+      onGenerateRoute: route,
     );
   }
 }
