@@ -13,10 +13,7 @@ class ReadingStats {
   });
 
   factory ReadingStats.of(List<ShelfEntry> entries, {required int year}) {
-    final rated = [
-      for (final e in entries)
-        if (e.rating case final r?) r,
-    ];
+    final rated = [for (final e in entries) ?e.rating]; // only the rated
     return ReadingStats(
       total: entries.length,
       byStatus: {
