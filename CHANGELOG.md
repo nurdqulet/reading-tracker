@@ -1,7 +1,19 @@
 # Changelog
 
-## Unreleased
+## 1.1.0+3 — 2026-12-18
 
+The final project: Lab 2 with more on top.
+
+- Search as you type: the request goes out after a 400 ms pause, not on
+  every key.
+- The catalogue grows: the next page of Open Library's own paging loads
+  when the end of the list is near; a "Load more" button for short lists,
+  and a Retry under the list when a page fails.
+- The join: books that are on my shelf show their status in the catalogue.
+- A Stats tab: books read, reading now, want to read, pages, average
+  rating, finished this year; two columns from 600 px.
+- A welcome screen on the first launch.
+- `docs/decisions.md`: fifteen decisions with the rejected alternative.
 - Fix: Back on the sign-in screen no longer opens the catalogue without
   signing in (`initialRoute: '/login'` also pushed `/`; now
   `onGenerateInitialRoutes` starts with exactly one route).
