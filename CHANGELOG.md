@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fix: "Add to my shelf" and tapping a shelf entry opened nothing. The form
+  route was a `MaterialPageRoute<dynamic>`, and `pushNamed<ShelfEntry>`
+  casts it to `Route<ShelfEntry?>`; the route is now typed. A test in
+  `test/app/routes_test.dart` catches it.
+
 ## 1.1.0+3 — 2026-12-18
 
 The final project: Lab 2 with more on top.
