@@ -32,6 +32,7 @@ Future<void> main() async {
   // Read before runApp: the first frame has the right theme and screen.
   final prefs = SharedPreferencesAsync();
   final dark = await prefs.getBool(PrefsKeys.dark) ?? false;
+  final onboarded = await prefs.getBool(PrefsKeys.onboarded) ?? false;
   final subject = await prefs.getString(PrefsKeys.defaultSubject);
   final photo = await prefs.getString(PrefsKeys.photoPath);
   final devHost = kDebugMode
@@ -42,7 +43,7 @@ Future<void> main() async {
 
   final api = ApiClient(store);
   final BookRepository books = Env.useFakes
-      ? FakeBookRepository()
+      ? FakeBookRepository(pageSize: 3) // 5 books: shows paging offline
       : HttpBookRepository(api, BooksCache(), host: Env.catalogHost);
   final ShelfRepository shelf = Env.useFakes
       ? FakeShelfRepository()
@@ -63,6 +64,7 @@ Future<void> main() async {
           create: (_) => SettingsModel(
             prefs,
             dark: dark,
+            onboarded: onboarded,
             defaultSubject: subject,
             photoPath: photo,
             devShelfHost: devHost,
@@ -86,7 +88,7 @@ Future<void> main() async {
           },
         ),
       ],
-      child: App(signedIn: token != null),
+      child: App(signedIn: token != null, onboarded: onboarded),
     ),
   );
 }

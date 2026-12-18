@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../books/books_screen.dart';
 import '../settings/settings_screen.dart';
+import '../stats/stats_screen.dart';
 import '../shelf/shelf_screen.dart';
 import 'shelf_badge_icon.dart';
 
-/// Three tabs. IndexedStack keeps each tab's scroll and search alive.
+/// Four tabs. IndexedStack keeps each tab's scroll and search alive.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -26,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           const BooksScreen(),
           ShelfScreen(onFindBooks: () => _go(0)),
+          StatsScreen(onFindBooks: () => _go(0)),
           const SettingsScreen(),
         ],
       ),
@@ -39,6 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
             selectedIcon: ShelfBadgeIcon(selected: true),
             label: 'My shelf',
           ),
+          NavigationDestination(icon: Icon(Icons.insights), label: 'Stats'),
           NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
         ],
       ),

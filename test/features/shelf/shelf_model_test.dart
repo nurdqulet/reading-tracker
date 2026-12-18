@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reading_tracker/core/api/api_exception.dart';
+import 'package:reading_tracker/features/shelf/reading_status.dart';
 import 'package:reading_tracker/features/shelf/shelf_entry.dart';
 import 'package:reading_tracker/features/shelf/shelf_model.dart';
 
@@ -54,5 +55,13 @@ void main() {
     final before = [for (final e in m.items) e.id];
     expect(m.sorted.first.title, 'Dune');
     expect([for (final e in m.items) e.id], before);
+  });
+
+  test('statusByBook: the catalogue id leads to my status', () async {
+    final m = ShelfModel(FakeShelfRepository());
+    await m.load();
+    expect(m.statusByBook['OL893414W'], ReadingStatus.reading); // Dune
+    expect(m.statusByBook['OL1168083W'], ReadingStatus.read); // 1984
+    expect(m.statusByBook['OL27448W'], isNull); // not on the shelf
   });
 }

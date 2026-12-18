@@ -4,4 +4,5 @@ abstract final class PrefsKeys {
   static const defaultSubject = 'defaultSubject';
   static const photoPath = 'photoPath';
   static const devShelfHost = 'devShelfHost';
+  static const onboarded = 'onboarded';
 }

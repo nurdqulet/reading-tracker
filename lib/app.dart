@@ -10,16 +10,21 @@ import 'features/home/home_screen.dart';
 import 'features/settings/settings_model.dart';
 import 'features/shelf/entry_form_screen.dart';
 import 'features/shelf/shelf_entry.dart';
+import 'features/welcome/welcome_screen.dart';
 
 /// The one MaterialApp: theme from settings, every route by its name.
 class App extends StatelessWidget {
-  const App({super.key, required this.signedIn});
+  const App({super.key, required this.signedIn, this.onboarded = true});
 
   /// Read from secure storage before runApp: login or the catalogue.
   final bool signedIn;
 
+  /// Read from prefs before runApp: false on the first launch only.
+  final bool onboarded;
+
   static Route<dynamic>? _route(RouteSettings s) {
     final Widget screen = switch ((s.name, s.arguments)) {
+      (Routes.welcome, _) => const WelcomeScreen(),
       (Routes.login, _) => const LoginScreen(),
       (Routes.home, _) => const HomeScreen(),
       (Routes.book, final Book book) => BookDetailScreen(book: book),
@@ -43,7 +48,11 @@ class App extends StatelessWidget {
         colorSchemeSeed: Colors.teal,
         brightness: Brightness.dark,
       ),
-      initialRoute: signedIn ? Routes.home : Routes.login,
+      initialRoute: switch ((onboarded, signedIn)) {
+        (false, _) => Routes.welcome, // first launch
+        (true, true) => Routes.home,
+        (true, false) => Routes.login,
+      },
       // initialRoute '/login' alone would also push '/' (HomeScreen) under
       // it, and Back on the sign-in screen would skip the sign-in. Start
       // with exactly one route.

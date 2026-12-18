@@ -9,6 +9,7 @@ class SettingsModel extends ChangeNotifier {
   SettingsModel(
     this._prefs, {
     required this._dark,
+    this._onboarded = true,
     this._defaultSubject,
     this._photoPath,
     this._devShelfHost,
@@ -17,11 +18,15 @@ class SettingsModel extends ChangeNotifier {
   final SharedPreferencesAsync _prefs;
 
   bool _dark;
+  bool _onboarded;
   String? _defaultSubject;
   String? _photoPath;
   String? _devShelfHost;
 
   bool get dark => _dark;
+
+  /// false only on the very first launch: the welcome screen is shown.
+  bool get onboarded => _onboarded;
   String? get defaultSubject => _defaultSubject;
 
   /// A file in Documents, never in the temporary directory.
@@ -34,6 +39,13 @@ class SettingsModel extends ChangeNotifier {
     _dark = v;
     notifyListeners(); // the screen does not wait for the disk
     await _prefs.setBool(PrefsKeys.dark, v);
+  }
+
+  /// "Get started": the welcome screen is not shown again.
+  Future<void> finishOnboarding() async {
+    _onboarded = true;
+    notifyListeners();
+    await _prefs.setBool(PrefsKeys.onboarded, true);
   }
 
   Future<void> setDefaultSubject(String? s) =>

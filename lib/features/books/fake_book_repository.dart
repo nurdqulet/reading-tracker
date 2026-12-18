@@ -7,11 +7,17 @@ import 'books_result.dart';
 
 /// A deterministic catalogue: no network, the same books every time.
 /// [fail] makes every call throw NoConnection — the offline demo and tests.
+/// [pageSize] cuts the result into pages, like the real API does.
 class FakeBookRepository implements BookRepository {
-  FakeBookRepository({this.fail = false, this.delay = Duration.zero});
+  FakeBookRepository({
+    this.fail = false,
+    this.delay = Duration.zero,
+    this.pageSize = 20,
+  });
 
   bool fail;
   final Duration delay;
+  final int pageSize;
   int calls = 0;
 
   static const books = [
@@ -59,16 +65,25 @@ class FakeBookRepository implements BookRepository {
   }
 
   @override
-  Future<BooksResult> search({String query = '', String? subject}) async {
+  Future<BooksResult> search({
+    String query = '',
+    String? subject,
+    int page = 1,
+  }) async {
     await _wait();
     final q = query.trim().toLowerCase();
-    return BooksResult([
+    final all = [
       for (final b in books)
         if (q.isEmpty ||
             b.title.toLowerCase().contains(q) ||
             b.authorLine.toLowerCase().contains(q))
           b,
-    ]);
+    ];
+    final from = (page - 1) * pageSize;
+    return BooksResult(
+      all.skip(from).take(pageSize).toList(),
+      hasMore: from + pageSize < all.length,
+    );
   }
 
   @override

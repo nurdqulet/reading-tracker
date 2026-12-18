@@ -14,7 +14,8 @@ pull requests, so each PR description says what was checked before merging.
 | `lib/features/books/` (catalogue: Open Library) | Nurdaulet | Nurdaulet |
 | `lib/features/shelf/` (collection: CRUD on MockAPI) | Nurdaulet | Nurdaulet |
 | `lib/features/auth/` (sign-in, token) | Nurdaulet | Nurdaulet |
-| `lib/features/settings/`, `lib/features/about/` | Nurdaulet | Nurdaulet |
+| `lib/features/stats/` (Stats tab, the join with the catalogue) | Nurdaulet | Nurdaulet |
+| `lib/features/settings/`, `lib/features/about/`, `lib/features/welcome/` | Nurdaulet | Nurdaulet |
 | `test/` | Nurdaulet | Nurdaulet |
 | Release (signing, env, icon, APK) | Nurdaulet | Nurdaulet |
 
