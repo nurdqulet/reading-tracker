@@ -71,4 +71,21 @@ void main() {
     final r = repo((_) async => throw const SocketException('offline'));
     expect(r.search(), throwsA(isA<NoConnectionException>()));
   });
+
+  test('page goes to the API; numFound says if there is more', () async {
+    late Uri seen;
+    final r = repo((req) async {
+      seen = req.url;
+      return http.Response(
+        '{"numFound":45,"docs":[{"key":"/works/OL1W","title":"Dune"}]}',
+        200,
+      );
+    });
+    final second = await r.search(query: 'dune', page: 2); // books 21..40
+    expect(seen.queryParameters['page'], '2');
+    expect(seen.queryParameters['limit'], '20');
+    expect(second.hasMore, isTrue);
+    final third = await r.search(query: 'dune', page: 3); // 41..45
+    expect(third.hasMore, isFalse);
+  });
 }

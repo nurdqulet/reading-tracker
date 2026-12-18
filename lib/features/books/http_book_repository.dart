@@ -2,6 +2,7 @@ import 'package:http/http.dart' as http;
 
 import '../../core/api/api_client.dart';
 import '../../core/api/api_exception.dart';
+import '../../core/api/json_read.dart';
 import 'book.dart';
 import 'book_detail.dart';
 import 'book_repository.dart';
@@ -19,28 +20,40 @@ class HttpBookRepository implements BookRepository {
   static const _fields =
       'key,title,author_name,first_publish_year,cover_i,number_of_pages_median';
 
+  /// Books per page. Small enough to be quick, big enough to fill a screen.
+  static const pageSize = 20;
+
   @override
-  Future<BooksResult> search({String query = '', String? subject}) async {
+  Future<BooksResult> search({
+    String query = '',
+    String? subject,
+    int page = 1,
+  }) async {
     final uri = Uri.https(host, '/search.json', {
       if (query.trim().isNotEmpty) 'q': query.trim(),
       'subject': ?subject,
       // Open Library needs at least one of q / subject
       if (query.trim().isEmpty && subject == null) 'q': 'subject:fiction',
       'fields': _fields,
-      'limit': '30',
+      'limit': '$pageSize',
+      'page': '$page',
     });
     try {
       final http.Response r = await _api.get(uri);
-      final books = _parse('books', () {
+      final (books, total) = _parse('books', () {
         final body = _api.decode(r) as Map<String, dynamic>;
-        return [
+        final books = [
           for (final doc in body['docs'] as List<dynamic>)
             Book.fromJson(doc as Map<String, dynamic>),
         ];
+        // numFound: how many books match in total, on every page.
+        return (books, body.intOrNull('numFound') ?? books.length);
       });
-      await _cache.save(books);
-      return BooksResult(books);
+      if (page == 1) await _cache.save(books); // the cache keeps page one
+      return BooksResult(books, hasMore: page * pageSize < total);
     } on NoConnectionException {
+      // A next page offline is an error: the list keeps what it has.
+      if (page > 1) rethrow;
       // Offline: the last good list, flagged; no cache → the honest error.
       final cached = await _cache.load();
       if (cached == null) rethrow;

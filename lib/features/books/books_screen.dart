@@ -51,7 +51,9 @@ class _BooksScreenState extends State<BooksScreen> {
                   onPressed: _clear,
                 ),
               ),
-              // Submitted on Done: one request per search, no timer needed.
+              // As you type, with a pause (debounce, in the model);
+              // Done on the keyboard searches at once.
+              onChanged: context.read<BooksModel>().typed,
               onSubmitted: (q) =>
                   unawaited(context.read<BooksModel>().search(q)),
               onTapOutside: (_) => FocusScope.of(context).unfocus(),

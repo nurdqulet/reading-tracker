@@ -42,7 +42,7 @@ Future<void> main() async {
 
   final api = ApiClient(store);
   final BookRepository books = Env.useFakes
-      ? FakeBookRepository()
+      ? FakeBookRepository(pageSize: 3) // 5 books: shows paging offline
       : HttpBookRepository(api, BooksCache(), host: Env.catalogHost);
   final ShelfRepository shelf = Env.useFakes
       ? FakeShelfRepository()

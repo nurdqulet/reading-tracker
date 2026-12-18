@@ -9,6 +9,7 @@ import '../../../core/widgets/stale_banner.dart';
 import '../book.dart';
 import '../books_model.dart';
 import 'books_grid_or_list.dart';
+import 'more_footer.dart';
 
 /// The four states of the catalogue, one at a time.
 class BooksBody extends StatelessWidget {
@@ -44,9 +45,14 @@ class BooksBody extends StatelessWidget {
         Expanded(
           child: RefreshIndicator(
             onRefresh: m.load,
-            child: BooksGridOrList(books: m.items, onOpen: onOpen),
+            child: BooksGridOrList(
+              books: m.items,
+              onOpen: onOpen,
+              onNearEnd: () => unawaited(m.loadMore()),
+            ),
           ),
         ),
+        MoreFooter(model: m),
       ],
     );
   }
