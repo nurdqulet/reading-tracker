@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
 
 import '../book.dart';
+import '../../shelf/reading_status.dart';
 import 'book_cover.dart';
 
 /// The grid cell used on wide screens (600 px and more).
 class BookCard extends StatelessWidget {
-  const BookCard({super.key, required this.book, required this.onTap});
+  const BookCard({
+    super.key,
+    required this.book,
+    required this.onTap,
+    this.onShelf,
+  });
 
   final Book book;
   final VoidCallback onTap;
+
+  /// From the join with the shelf; null when the book is not on it.
+  final ReadingStatus? onShelf;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -36,6 +45,11 @@ class BookCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            if (onShelf case final s?)
+              Text(
+                '✓ ${s.label}',
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
           ],
         ),
       ),

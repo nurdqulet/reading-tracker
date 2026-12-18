@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../book.dart';
+import '../../shelf/reading_status.dart';
 import 'book_card.dart';
 import 'book_tile.dart';
 
@@ -12,9 +13,13 @@ class BooksGridOrList extends StatelessWidget {
     required this.books,
     required this.onOpen,
     required this.onNearEnd,
+    this.shelf = const {},
   });
 
   final List<Book> books;
+
+  /// Book id → status, for the books that are on my shelf.
+  final Map<String, ReadingStatus> shelf;
   final ValueChanged<Book> onOpen;
 
   /// Fired while scrolling when less than a screen is left below.
@@ -44,15 +49,21 @@ class BooksGridOrList extends StatelessWidget {
           mainAxisSpacing: 8,
         ),
         itemCount: books.length,
-        itemBuilder: (_, i) =>
-            BookCard(book: books[i], onTap: () => onOpen(books[i])),
+        itemBuilder: (_, i) => BookCard(
+          book: books[i],
+          onShelf: shelf[books[i].id],
+          onTap: () => onOpen(books[i]),
+        ),
       );
     }
     return ListView.builder(
       physics: const AlwaysScrollableScrollPhysics(),
       itemCount: books.length,
-      itemBuilder: (_, i) =>
-          BookTile(book: books[i], onTap: () => onOpen(books[i])),
+      itemBuilder: (_, i) => BookTile(
+        book: books[i],
+        onShelf: shelf[books[i].id],
+        onTap: () => onOpen(books[i]),
+      ),
     );
   }
 }

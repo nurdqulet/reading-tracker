@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 import '../../core/api/api_exception.dart';
+import '../stats/reading_stats.dart';
+import 'reading_status.dart';
 import 'shelf_entry.dart';
 import 'shelf_repository.dart';
 
@@ -27,6 +29,15 @@ class ShelfModel extends ChangeNotifier {
       [..._items]..sort((a, b) => a.title.compareTo(b.title));
 
   bool contains(String bookId) => _items.any((e) => e.bookId == bookId);
+
+  /// The join with the catalogue: Open Library's book id → where I am
+  /// with it. The catalogue list looks each of its books up here.
+  Map<String, ReadingStatus> get statusByBook => {
+    for (final e in _items) e.bookId: e.status,
+  };
+
+  /// The numbers for the Stats tab, from the entries the server sent.
+  ReadingStats get stats => ReadingStats.of(_items, year: DateTime.now().year);
 
   Future<void> load() async {
     _loading = true;
